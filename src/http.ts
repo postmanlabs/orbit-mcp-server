@@ -85,6 +85,26 @@ export function createHttpApp(deps: HttpAppDeps): Express {
     }),
   );
   app.use(express.json({ limit: MAX_BODY_SIZE }));
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    const bodyError = err as { type?: unknown; status?: unknown };
+    if (typeof bodyError?.type !== 'string' || typeof bodyError.status !== 'number') {
+      next(err);
+      return;
+    }
+    if (bodyError.type === 'entity.parse.failed') {
+      res.status(400).json(jsonRpcError(-32700, 'Parse error: request body is not valid JSON.'));
+      return;
+    }
+    if (bodyError.type === 'entity.too.large') {
+      res
+        .status(413)
+        .json(jsonRpcError(-32600, `Invalid Request: body exceeds the limit of ${MAX_BODY_SIZE}.`));
+      return;
+    }
+    res
+      .status(bodyError.status)
+      .json(jsonRpcError(-32600, 'Invalid Request: unreadable request body.'));
+  });
 
   app.get(KNOCKKNOCK_PATH, (_req: Request, res: Response) => {
     res.json({ status: 'ok' });
