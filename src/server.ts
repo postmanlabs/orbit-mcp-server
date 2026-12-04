@@ -13,7 +13,8 @@ const INSTRUCTIONS =
   "Use `search` to find public API endpoints and MCPs matching a goal and evaluate each result's " +
   "`evaluateGuide`; then pass your `task` plus the chosen results (each result's `id` and " +
   '`resourceType`) to `integrate` for a natural-language task brief describing how to call ' +
-  'them. Only public content is available (no auth is sent).';
+  'them, including mock server URLs for testing where available. Only public content is ' +
+  'available (no auth is sent).';
 
 export interface CreateServerDeps {
   readonly config: Config;

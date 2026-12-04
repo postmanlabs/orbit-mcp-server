@@ -10,7 +10,7 @@ Use it when your agent needs to **discover public APIs or MCPs** and get a concr
 
 1. **Search**: Ask in natural language (e.g. `"PayPal create invoice"`) and get matching public API endpoints and MCPs.
 2. **Evaluate**: Each result includes an `evaluateGuide` that explains what it does, when to use it, and its limits.
-3. **Integrate**: Pass your goal plus the chosen results to get a task brief covering auth, base URLs, request steps, parameters, and responses.
+3. **Integrate**: Pass your goal plus the chosen results to get a task brief covering auth, base URLs, request steps, parameters, responses, and mock server URLs for testing where available.
 
 Typical agent flow: `search` → review `evaluateGuide` → `integrate`.
 
@@ -74,7 +74,7 @@ Prefer to run it yourself? See [Run from source](#run-from-source) below.
 | Tool        | What it does                                                                                                                                                                                                                                                      |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `search`    | Finds public API endpoints and MCPs for a query. Returns `id`, `resourceType` (`endpoint` or `mcp`), `name`, and usually `description`, `method`/`transport`, `url`, and `evaluateGuide`. Paginate with `cursor` from `meta.nextCursor` (up to 40 results total). |
-| `integrate` | Takes a `task` plus up to 10 resources from `search` (`id` + `type`) and returns a natural-language brief for calling them.                                                                                                                                       |
+| `integrate` | Takes a `task` plus up to 10 resources from `search` (`id` + `type`) and returns a natural-language brief for calling them, including mock server URLs where deployed.                                                                                            |
 
 **Search tips:** Prefer focused queries that name the product and the action (`"Twilio send SMS"`). Avoid stuffing many unrelated keywords or OR-chains into one query; make separate calls instead.
 

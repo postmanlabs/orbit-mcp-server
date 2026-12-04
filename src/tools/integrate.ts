@@ -16,7 +16,9 @@ const INTEGRATE_DESCRIPTION =
   'describing what you want to accomplish and up to 10 `resources` — each with an `id` ' +
   "and `type` taken from the matching search result's `resourceType`. Returns a task " +
   'brief covering authentication, base URLs, request steps, parameters, expected ' +
-  'responses, dependencies between steps, and other important considerations.';
+  'responses, dependencies between steps, and other important considerations. When mock servers ' +
+  'are deployed for the requested endpoints, the brief also includes a MOCK SERVER section with ' +
+  'a mock base URL per endpoint for testing without real credentials.';
 
 const integrateResourceSchema = z.object({
   id: z.string().min(1).max(256).describe("Resource id from a search result's `id` field."),
