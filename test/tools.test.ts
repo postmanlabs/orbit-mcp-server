@@ -241,6 +241,34 @@ describe('integrate tool', () => {
     });
   });
 
+  it('passes the MOCK SERVER section through, one per endpoint', async () => {
+    const mockBrief = (host: string): string =>
+      `${brief}\n\nMOCK SERVER\n  https://api.${host}.com  →  https://${host}.mock.example.dev`;
+    const fetchMock = alwaysFetch(() =>
+      jsonResponse(200, {
+        data: [{ taskBrief: mockBrief('one') }, { taskBrief: mockBrief('two') }],
+      }),
+    );
+    harness = await connectHarness({ fetchImpl: fetchMock as never });
+
+    const result = await harness.client.callTool({
+      name: 'integrate',
+      arguments: {
+        task: 'get the weather',
+        resources: [
+          { id: 'req-1', type: 'endpoint' },
+          { id: 'req-2', type: 'endpoint' },
+        ],
+      },
+    });
+
+    expect(result.isError).toBeFalsy();
+    const text = textContent(result as never);
+    expect(text).toBe(`${mockBrief('one')}\n\n${mockBrief('two')}`);
+    expect(text).toContain('https://one.mock.example.dev');
+    expect(text).toContain('https://two.mock.example.dev');
+  });
+
   it('forwards an mcp resource type in the request body', async () => {
     const fetchMock = alwaysFetch(() => jsonResponse(200, { data: [{ taskBrief: brief }] }));
     harness = await connectHarness({ fetchImpl: fetchMock as never });
